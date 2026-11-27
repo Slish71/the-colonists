@@ -1,7 +1,7 @@
 # Build the CPC disk image: build\game.dsk  (run with: RUN"COLONIST)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$rasm = 'C:\Users\stuart\rasm_w64.exe'
+$rasm = 'C:\Tools\rasm_w64.exe'
 
 Push-Location $root
 # the build number (shown on the title screen with version.txt) only goes up
