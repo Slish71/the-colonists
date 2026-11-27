@@ -1,0 +1,13 @@
+# build leftovers (the disc image build/game.dsk is kept)
+build/*
+!build/game.dsk
+
+# not part of the game or the manual
+mockups/
+facebook/
+__pycache__/
+*.pyc
+
+# Word's lock files and an unfinished manual copy
+~$*
+docs/manual/The Colonists Manual v0_6_11.docx

@@ -1,0 +1,150 @@
+# The Colonists – Map Editor
+
+The map editor makes the worlds you play on in The Colonists. Each map is 64 × 64 cells. You paint the land (grass, forest, rock, water and mountains), place your HQ and the rival's HQ, roll the hidden minerals, and save the map. You can save it into the game's maps folder, so the next build of the game puts it on the disc, or straight into a disc image (.dsk) that you can load in an emulator.
+
+On the game's main menu, the MAP option steps through every map on the disc.
+
+# Getting started
+
+When the editor opens with no map loaded, it shows three buttons:
+
+  • New map... – make a new map (see "Making a new map").
+  • Open a map from the game's maps folder... – edit one of the game's maps.
+  • Open a map from a disc image (.dsk)... – edit a map stored on a disc image.
+
+The same commands are on the File menu.
+
+# The window
+
+  • Left: the PAINT, BRUSH, PLACE and SHOW tools.
+  • Middle: the map. Paint on it with the mouse.
+  • Right: MENU PICTURE, CHECKS, the map's number and name, Re-roll deposits, and Save to the game.
+  • Bottom: the status line. It shows the cell under the mouse (x, y and its terrain) and what each mouse button does right now.
+
+The title bar shows the map's number, and "(not saved)" when it has changes you haven't saved.
+
+# Painting the land
+
+Choose a paint on the left, or press 1 to 6:
+
+  • 1 Grass (mixed) – open land for buildings. The game scatters grass and meadow over it.
+  • 2 Forest – trees for woodcutters.
+  • 3 Rock (quarry) – surface stone for quarries. It never grows back in the game.
+  • 4 Water – lakes and rivers, for fishers. Roads cannot cross it.
+  • 5 Mountain – where geologists search and mines are built.
+  • 6 High peak – the high tops of a mountain range. Geologists and mines work there too, and it's where gold forms.
+
+Then click or drag on the map with the left mouse button.
+
+  • Brush size: the 1, 3, 5 and 9 buttons, or the mouse wheel over the map. The yellow square shows how much the brush covers.
+  • Pick up: right-click a cell to choose its paint.
+  • Fill area: press F, or click "Fill area (F)", then left-click. This fills the joined patch of that terrain with the chosen paint. Press F again to go back to painting.
+  • Undo: Ctrl+Z, or Map → Undo. It remembers your last 50 changes.
+
+You don't have to paint shores or foothills. The editor (and the game) adds sand along the water and foothills round the mountains by itself, and shows the map as it will look in the game.
+
+# Placing the HQs
+
+Click "Your HQ" (blue) or "Rival HQ" (red) under PLACE, then click on the map where it should stand. The HQ covers 2 × 2 cells from the cell you click, and its flag goes below it. After you place it, the editor goes back to painting.
+
+The circle round each HQ is the land it owns at the start of the game. You can turn the circles on or off with SHOW → Start land.
+
+For a fair game, give both sides open grass, water, forest and rock near their HQ, and keep the HQs well apart. The CHECKS panel tells you if something is missing.
+
+# Minerals (deposits)
+
+Mountains hide coal, iron, gold and granite. In the game a geologist finds them and plants a sign, and a mine built on the sign digs them out.
+
+You don't paint minerals; the editor scatters them over the mountains for you:
+
+  • coal is common and iron less so, anywhere on the mountains;
+  • gold is rare, and only on the high peaks;
+  • granite (for stone mines) lies in small patches on ordinary mountain, not on high peaks.
+
+Click "Re-roll deposits" (right side, or the Map menu) to scatter them again in a new pattern. Undo brings the last pattern back.
+
+The dots on the map show where they are: black coal, orange iron, yellow gold and light grey granite. SHOW → Deposits turns them on or off; they are only for you, and stay hidden in the game until a geologist finds them.
+
+Painting over a mountain with anything else removes the minerals there.
+
+# Checks
+
+The CHECKS panel on the right tests the map each time it changes. A green tick means the test passes and an orange ! means it doesn't. The game still runs either way, but the map plays better when every test passes.
+
+  • Your HQ and the rival HQ stand on open grass, away from the edge.
+  • There is water near each HQ.
+  • There is forest and rock near each HQ.
+  • The mountains have coal and iron.
+  • There is some gold.
+  • There is some granite, for stone mines.
+  • The HQs are at least 30 cells apart.
+
+# The menu picture
+
+MENU PICTURE shows the map as the game's main menu draws it when you choose MAP: one dot for each cell, with your HQ in blue and the rival's in red.
+
+# Moving around and zooming
+
+  • Zoom in: Ctrl + mouse wheel up, +, or View → Zoom in.
+  • Zoom out: Ctrl + mouse wheel down, -, or View → Zoom out.
+  • Whole map: 0, or View → Whole map.
+  • Move around: drag with the middle mouse button, or use the scroll bars.
+
+The zoom steps are 100%, 133%, 200%, 267% and 400% of the whole-map size. When you're zoomed out to the whole map and resize the window, the map grows or shrinks to fit.
+
+SHOW → Grid draws a line every 4 cells, which helps with lining things up.
+
+# Making a new map
+
+File → New... (Ctrl+N) offers two kinds:
+
+  • Generated – lakes, forests, rock and a mountain range, ready to edit. The Seed number picks the layout: the same seed always gives the same map, and "Another" picks a new one at random.
+  • Blank – plain grass everywhere, for painting it all yourself.
+
+A new map gets the next free number, and the name "MAP n" until you change it.
+
+# Map number and name
+
+Under MAP on the right:
+
+  • Number – which map this is, from 0001 to 0099. Maps must be numbered without gaps: a new one takes the next number after the last saved map.
+  • Name – up to 16 letters. The game shows it in capitals on the main menu.
+
+# Saving
+
+Save to the game (Ctrl+S, the blue button, or File → Save to the game) saves the map as maps/mapNNNN.json in the game's folder. Build the game (build.ps1) to put every map in that folder onto the game disc.
+
+  • If you change the number to that of another map, the editor asks before replacing it.
+  • Saving the editor's own map number again just updates it.
+
+File → Save to a disc image (.dsk)... writes the map straight onto a disc image as MAPnnnn.BIN, for example the game's build/game.dsk, with no build needed. The editor lists the maps already on that disc and asks for the number to save as. The next free number adds a new map; an existing number replaces that map, after asking. The status line then shows how much room is left on the disc. Close the emulator first if it has that disc image open.
+
+# Opening maps
+
+  • File → Open... (Ctrl+O) lists the maps in the game's maps folder by number and name. Type the number to open.
+  • File → Open from a disc image (.dsk)... lists the maps on a disc image. Type the number to open.
+
+If the current map has changes you haven't saved, the editor asks before replacing it.
+
+# Keys and mouse
+
+  Left click / drag     Paint (or fill, or place an HQ)
+  Right click           Pick up the paint under the mouse
+  Mouse wheel           Brush size (1, 3, 5, 9)
+  Ctrl + wheel          Zoom in and out
+  Middle drag           Move around the map
+  1 to 6                Grass, forest, rock, water, mountain, high peak
+  F                     Fill area on / off
+  + / -                 Zoom in / out
+  0                     Whole map
+  Ctrl+Z                Undo
+  Ctrl+N                New map
+  Ctrl+O                Open a map
+  Ctrl+S                Save to the game
+  F1                    This help
+
+# Where the files go
+
+MapEditor.exe works on the folder it sits in: the game's project folder. Maps are saved in its "maps" folder as map0001.json, map0002.json and so on. Don't move MapEditor.exe out of that folder, or it won't find the maps.
+
+The game's disc holds each map as MAPnnnn.BIN. A build makes these from the maps folder; "Save to a disc image" writes one directly.
